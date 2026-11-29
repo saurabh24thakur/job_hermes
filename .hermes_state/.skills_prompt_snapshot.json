@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "manifest": {
+    "job-hunter/SKILL.md": [
+      1795940630877637094,
+      1790
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "job-hunter",
+      "category": "job-hunter",
+      "frontmatter_name": "job-hunter",
+      "description": "Find, deduplicate, tailor, PDF, and track up to five rele...",
+      "platforms": [],
+      "conditions": {
+        "fallback_for_toolsets": [],
+        "requires_toolsets": [],
+        "fallback_for_tools": [],
+        "requires_tools": []
+      }
+    }
+  ],
+  "category_descriptions": {}
+}
