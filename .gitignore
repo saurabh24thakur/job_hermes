@@ -1,0 +1,29 @@
+# Local secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+service-account*.json
+token.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local/runtime data
+output/*.json
+*.log
+
+# IDE/editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

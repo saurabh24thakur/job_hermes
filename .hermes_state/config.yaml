@@ -1,0 +1,17 @@
+# Repo-local Hermes configuration
+home: .hermes_state
+provider:
+  name: openrouter
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+model:
+  name: z-ai/glm-5.2:free
+  context_window: 65536
+  tool_calling: true
+runtime:
+  non_interactive: true
+memory:
+  enabled: true
+  path: .hermes_state/memory
+skills:
+  path: .hermes_state/skills
