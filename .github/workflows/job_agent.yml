@@ -45,7 +45,7 @@ jobs:
 
       - name: Run Hermes job-hunter skill
         run: |
-          hermes chat --oneshot --provider openrouter --model "z-ai/glm-5.2:free" --yolo --skills job-hunter -q "Run the job-hunter workflow end-to-end. Execute python src/job_agent.py run --max-jobs 5. Tailor at most five deduplicated jobs, preserving every fact from resume/base_resume.md and never inventing a skill, employer, metric, date, or achievement."
+          hermes --provider openrouter -m "z-ai/glm-5.2:free" --yolo --skills job-hunter -z "Run the job-hunter workflow end-to-end. Execute python src/job_agent.py run --max-jobs 5. Tailor at most five deduplicated jobs, preserving every fact from resume/base_resume.md and never inventing a skill, employer, metric, date, or achievement."
 
       - name: Commit generated state and resumes
         run: |
