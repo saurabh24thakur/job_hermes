@@ -36,12 +36,8 @@ jobs:
         shell: bash
         run: |
           test -n "$OPENROUTER_API_KEY" || { echo "Missing OPENROUTER_API_KEY secret"; exit 1; }
-          cat > "$HERMES_HOME/.env" <<'EOF'
-          OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
-          OPENROUTER_API_BASE=https://openrouter.ai/api/v1
-          EOF
+          printf 'OPENROUTER_API_KEY=%s\nOPENROUTER_API_BASE=https://openrouter.ai/api/v1\n' "$OPENROUTER_API_KEY" > "$HERMES_HOME/.env"
           chmod 600 "$HERMES_HOME/.env"
-          grep -q '^OPENROUTER_API_KEY=' "$HERMES_HOME/.env"
 
       - name: Run Hermes job-hunter skill
         run: |
@@ -49,6 +45,7 @@ jobs:
 
       - name: Commit generated state and resumes
         run: |
+          rm -f "$HERMES_HOME/.env"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .hermes_state output/resumes
